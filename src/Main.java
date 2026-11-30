@@ -28,7 +28,7 @@ int choice;
                 System.out.println("1. List all riders");
                 System.out.println("2. Search for riders by home city");
                 System.out.println("3. Search for riders by name");
-                System.out.println("4. Add a rider");
+                System.out.println("4. List all rides alphabetically by pickup location");
 
                 System.out.println("5. Show a rider's or driver's schedule");
                 System.out.println("6. Search for drivers by vehicle type");
@@ -146,48 +146,27 @@ int choice;
                     }
 
                     case 4: {
-                        try {
-                            System.out.print("Enter rider ID: ");
-                            int riderId = Integer.parseInt(input.nextLine().trim());
+    LinkedList<IRide> allRides =
+            system.getAllRidesAlphabetically();
 
-                            System.out.print("Enter full name: ");
-                            String riderName = input.nextLine().trim();
+    if (allRides.empty()) {
+        System.out.println("No rides found.");
+    } else {
+        allRides.findFirst();
 
-                            System.out.print("Enter phone number (10 digits): ");
-                            String phoneNumber = input.nextLine().trim();
+        while (true) {
+            System.out.println(allRides.retrieve());
 
-                            System.out.print("Enter email: ");
-                            String email = input.nextLine().trim();
+            if (allRides.last()) {
+                break;
+            }
 
-                            System.out.print("Enter home city: ");
-                            String homeCity = input.nextLine().trim();
+            allRides.findNext();
+        }
+    }
 
-                            Rider newRider = new Rider(
-                                    riderId,
-                                    riderName,
-                                    phoneNumber,
-                                    email,
-                                    homeCity
-                            );
-
-                            boolean added = system.addRider(newRider);
-
-                            if (added) {
-                                System.out.println("Rider added successfully.");
-                            } else {
-                                System.out.println(
-                                        "Failed to add rider: duplicate ID, duplicate email, or invalid data.");
-                            }
-
-                        } catch (NumberFormatException e) {
-                            System.out.println("Invalid rider ID. Enter a whole number.");
-
-                        } catch (IllegalArgumentException e) {
-                            System.out.println("Failed to add rider: " + e.getMessage());
-                        }
-
-                        break;
-                    }
+    break;
+}
                   // Driver
  case 5: {
     try {

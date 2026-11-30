@@ -26,19 +26,17 @@ int choice;
                 System.out.println("\n===== Ride Sharing System =====");
 
                 System.out.println("1. List all riders");
-                System.out.println("2. Search for riders by home city");
-                System.out.println("3. Search for riders by name");
-                System.out.println("4. Add a rider");
-
+                System.out.println("2. Search rider by ID and show number of key comparisons");
+                System.out.println("3. Search riders by home city");
+                System.out.println("4. List all rides alphabetically by pickup location");
                 System.out.println("5. Show a rider's or driver's schedule");
-                System.out.println("6. Search for drivers by vehicle type");
-                System.out.println("7. Add a driver");
-
-                System.out.println("8. List all rides alphabetically by pickup location");
+                System.out.println("6. Show size, height, and minimum possible height for all 9 indexes");
+                System.out.println("7. Add a rider");
+                System.out.println("8. Search rides by pickup time range");
                 System.out.println("9. Find available drivers");
-                System.out.println("10. Search for rides by rider name");
-                System.out.println("11. List participants of a shared ride by ride ID");
-                System.out.println("12. Add a ride");
+                System.out.println("10. Add a ride");
+                System.out.println("11. Cancel a ride");
+                System.out.println("12. Remove a rider");
 
                 System.out.println("0. Exit");
 

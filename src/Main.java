@@ -33,6 +33,15 @@ int choice;
                 System.out.println("6. Show size, height, and minimum possible height for all 9 indexes");
                 System.out.println("7. Add a rider");
                 System.out.println("8. Search rides by pickup time range");
+                System.out.println("2. Search for riders by home city");
+                System.out.println("3. Search for riders by name");
+                System.out.println("4. List all rides alphabetically by pickup location");
+
+                System.out.println("5. Show a rider's or driver's schedule");
+                System.out.println("6. Search for drivers by vehicle type");
+                System.out.println("7. Add a driver");
+
+                System.out.println("8. Search for rides by pickup time range");
                 System.out.println("9. Find available drivers");
                 System.out.println("10. Add a ride");
                 System.out.println("11. Cancel a ride");
@@ -144,48 +153,27 @@ int choice;
                     }
 
                     case 4: {
-                        try {
-                            System.out.print("Enter rider ID: ");
-                            int riderId = Integer.parseInt(input.nextLine().trim());
+    LinkedList<IRide> allRides =
+            system.getAllRidesAlphabetically();
 
-                            System.out.print("Enter full name: ");
-                            String riderName = input.nextLine().trim();
+    if (allRides.empty()) {
+        System.out.println("No rides found.");
+    } else {
+        allRides.findFirst();
 
-                            System.out.print("Enter phone number (10 digits): ");
-                            String phoneNumber = input.nextLine().trim();
+        while (true) {
+            System.out.println(allRides.retrieve());
 
-                            System.out.print("Enter email: ");
-                            String email = input.nextLine().trim();
+            if (allRides.last()) {
+                break;
+            }
 
-                            System.out.print("Enter home city: ");
-                            String homeCity = input.nextLine().trim();
+            allRides.findNext();
+        }
+    }
 
-                            Rider newRider = new Rider(
-                                    riderId,
-                                    riderName,
-                                    phoneNumber,
-                                    email,
-                                    homeCity
-                            );
-
-                            boolean added = system.addRider(newRider);
-
-                            if (added) {
-                                System.out.println("Rider added successfully.");
-                            } else {
-                                System.out.println(
-                                        "Failed to add rider: duplicate ID, duplicate email, or invalid data.");
-                            }
-
-                        } catch (NumberFormatException e) {
-                            System.out.println("Invalid rider ID. Enter a whole number.");
-
-                        } catch (IllegalArgumentException e) {
-                            System.out.println("Failed to add rider: " + e.getMessage());
-                        }
-
-                        break;
-                    }
+    break;
+}
                   // Driver
  case 5: {
     try {
@@ -317,25 +305,38 @@ int choice;
 
                         break;
                     }         // Ride
-                    case 8:
-    LinkedList<IRide> allRides = system.getAllRidesAlphabetically();
+                   case 8: {
+    try {
+        System.out.print("Enter start date/time (MM/DD/YYYY HH:MM): ");
+        IDateTime from = parseDateTime(input.nextLine());
 
-    if (allRides.empty()) {
-        System.out.println("No rides found.");
-    } else {
-        allRides.findFirst();
+        System.out.print("Enter end date/time (MM/DD/YYYY HH:MM): ");
+        IDateTime to = parseDateTime(input.nextLine());
 
-        while (true) {
-            System.out.println(allRides.retrieve());
+        LinkedList<IRide> rangeRides =
+                system.searchRidesByPickupTimeRange(from, to);
 
-            if (allRides.last()) {
-                break;
+        if (rangeRides.empty()) {
+            System.out.println("No rides found.");
+        } else {
+            rangeRides.findFirst();
+
+            while (true) {
+                System.out.println(rangeRides.retrieve());
+
+                if (rangeRides.last()) {
+                    break;
+                }
+
+                rangeRides.findNext();
             }
-
-            allRides.findNext();
         }
+    } catch (IllegalArgumentException e) {
+        System.out.println("Invalid input: " + e.getMessage());
     }
+
     break;
+}
 
                     case 9: {
     try {
@@ -361,54 +362,7 @@ int choice;
 
     break;
 }
-                    case 10:
-    System.out.print("Enter rider name: ");
-    String riderName = input.nextLine();
-
-    LinkedList<IRide> riderRides =
-            system.searchRidesByRiderName(riderName);
-
-    if (riderRides.empty()) {
-        System.out.println("No rides found.");
-    } else {
-        riderRides.findFirst();
-
-        while (true) {
-            System.out.println(riderRides.retrieve());
-
-            if (riderRides.last()) {
-                break;
-            }
-
-            riderRides.findNext();
-        }
-    }
-    break;
-
-                    case 11:
-    System.out.print("Enter shared ride ID: ");
-int sharedRideId = Integer.parseInt(input.nextLine());
-
-LinkedList<IRider> participants =
-        system.getSharedRideParticipants(sharedRideId);
-    if (participants == null || participants.empty()) {
-        System.out.println("No participants found.");
-    } else {
-        participants.findFirst();
-
-        while (true) {
-            System.out.println(participants.retrieve());
-
-            if (participants.last()) {
-                break;
-            }
-
-            participants.findNext();
-        }
-    }
-    break;
-
-                  case 12:  
+                    case 10:  {
     System.out.println("Choose ride type:");
     System.out.println("1. Private Ride");
     System.out.println("2. Shared Ride");
@@ -452,16 +406,16 @@ try {
         System.out.print("Enter driver ID: ");
         int driverId = input.nextInt();
 
-        boolean success = false;
+        int newRideId = -1;
 
         if (rideType == 1) {
 
             System.out.print("Enter rider ID: ");
             int riderId = input.nextInt();
 
-           success = system.schedulePrivateRide(
-        pickup, dropoff, timeSlot,
-        riderId, driverId) != -1;
+           newRideId = system.schedulePrivateRide(
+    pickup, dropoff, timeSlot,
+    riderId, driverId);
 
         } else {
 
@@ -476,22 +430,58 @@ try {
                     riderIds[i] = input.nextInt();
                 }
 
-                success = system.scheduleSharedRide(
-        pickup, dropoff, timeSlot,
-        riderIds, driverId) != -1;
+                newRideId = system.scheduleSharedRide(
+    pickup, dropoff, timeSlot,
+    riderIds, driverId);
             }
         }
 
-        if (success) {
-            System.out.println("Ride scheduled successfully.");
-        } else {
-            System.out.println("Failed to schedule ride.");
-        }
+        if (newRideId != -1) {
+    System.out.println("Ride scheduled successfully. Ride ID: " + newRideId);
+} else {
+    System.out.println("Failed to schedule ride.");
+}
 
     } else {
         System.out.println("Invalid ride type.");
     }
     break;
+                    }
+                    case 11: {
+    try {
+        System.out.print("Enter ride ID: ");
+        int rideId = Integer.parseInt(input.nextLine().trim());
+
+        if (system.cancelRide(rideId)) {
+            System.out.println("Ride cancelled successfully.");
+        } else {
+            System.out.println("Failed to cancel ride.");
+        }
+
+    } catch (NumberFormatException e) {
+        System.out.println("Invalid ride ID.");
+    }
+
+    break;
+}
+
+                  case 12: {
+    try {
+        System.out.print("Enter rider ID: ");
+        int riderId = Integer.parseInt(input.nextLine().trim());
+
+        if (system.removeRider(riderId)) {
+            System.out.println("Rider removed successfully.");
+        } else {
+            System.out.println("Failed to remove rider.");
+        }
+
+    } catch (NumberFormatException e) {
+        System.out.println("Invalid rider ID.");
+    }
+
+    break;
+}
 
                     case 0:
                         System.out.println("Exiting...");

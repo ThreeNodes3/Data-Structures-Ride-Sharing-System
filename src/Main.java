@@ -38,7 +38,7 @@ int choice;
                 System.out.println("9. Find available drivers");
                 System.out.println("10. Add a ride");
                 System.out.println("11. Cancel a ride");
-                System.out.println("12. Add a ride");
+                System.out.println("12. Remove a rider");
 
                 System.out.println("0. Exit");
 
@@ -458,90 +458,23 @@ try {
     break;
 }
 
-                  case 12:  
-    System.out.println("Choose ride type:");
-    System.out.println("1. Private Ride");
-    System.out.println("2. Shared Ride");
-    System.out.print("Enter ride type: ");
+                  case 12: {
+    try {
+        System.out.print("Enter rider ID: ");
+        int riderId = Integer.parseInt(input.nextLine().trim());
 
-    int rideType = input.nextInt();
-    input.nextLine();
-
-    if (rideType == 1 || rideType == 2) {
-
-        System.out.print("Enter pickup location: ");
-        String pickup = input.nextLine();
-
-        System.out.print("Enter dropoff location: ");
-        String dropoff = input.nextLine();
-
-       System.out.print("Enter pickup date/time (MM/DD/YYYY HH:MM): ");
-String pickupDate = input.nextLine();
-
-System.out.print("Enter dropoff date/time (MM/DD/YYYY HH:MM): ");
-String dropoffDate = input.nextLine();
-
-IDateTime pickupTime;
-IDateTime dropoffTime;
-
-try {
-    pickupTime = parseDateTime(pickupDate);
-    dropoffTime = parseDateTime(dropoffDate);
-} catch (IllegalArgumentException e) {
-    System.out.println("Invalid date: " + e.getMessage());
-    break;
-}
-ITimeSlot timeSlot;
-
-try {
-    timeSlot = new TimeSlot(pickupTime, dropoffTime);
-} catch (IllegalArgumentException e) {
-    System.out.println("Invalid time slot.");
-    break;
-}
-        System.out.print("Enter driver ID: ");
-        int driverId = input.nextInt();
-
-        boolean success = false;
-
-        if (rideType == 1) {
-
-            System.out.print("Enter rider ID: ");
-            int riderId = input.nextInt();
-
-           success = system.schedulePrivateRide(
-        pickup, dropoff, timeSlot,
-        riderId, driverId) != -1;
-
+        if (system.removeRider(riderId)) {
+            System.out.println("Rider removed successfully.");
         } else {
-
-            System.out.print("Enter number of riders: ");
-            int count = input.nextInt();
-
-            if (count > 0) {
-                int[] riderIds = new int[count];
-
-                for (int i = 0; i < count; i++) {
-                    System.out.print("Enter rider ID " + (i + 1) + ": ");
-                    riderIds[i] = input.nextInt();
-                }
-
-                success = system.scheduleSharedRide(
-        pickup, dropoff, timeSlot,
-        riderIds, driverId) != -1;
-            }
+            System.out.println("Failed to remove rider.");
         }
 
-        if (success) {
-            System.out.println("Ride scheduled successfully.");
-        } else {
-            System.out.println("Failed to schedule ride.");
-        }
-
-    } else {
-        System.out.println("Invalid ride type.");
+    } catch (NumberFormatException e) {
+        System.out.println("Invalid rider ID.");
     }
+
     break;
+}
 
                     case 0:
                         System.out.println("Exiting...");

@@ -45,4 +45,11 @@ public class TimeSlot implements ITimeSlot {
         // The two slots overlap.
         return 0;
     }
-}
+
+
+    @Override
+    public String toString() {
+        return getStart().format() + " -> " + getEnd().format();
+    }
+
+} 

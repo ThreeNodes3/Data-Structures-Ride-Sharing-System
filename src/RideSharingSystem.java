@@ -1098,4 +1098,43 @@ public boolean removeDriver(int driverId) {
 
     return true;
 }
+// Bonus: balance only the driver-ID index.
+public void balanceDriversById() {
+
+    LinkedList<IDriver> drivers = driversById.inOrder();
+    IDriver[] driverArray = new IDriver[driversById.size()];
+
+    if (!drivers.empty()) {
+        drivers.findFirst();
+
+        for (int i = 0; i < driverArray.length; i++) {
+            driverArray[i] = drivers.retrieve();
+
+            if (!drivers.last()) {
+                drivers.findNext();
+            }
+        }
+    }
+
+    driversById = new BST<Integer, IDriver>();
+
+    insertBalancedDrivers(
+            driverArray, 0, driverArray.length - 1);
+}
+
+private void insertBalancedDrivers(
+        IDriver[] drivers, int low, int high) {
+
+    if (low > high) {
+        return;
+    }
+
+    int middle = low + (high - low) / 2;
+    IDriver driver = drivers[middle];
+
+    driversById.insert(driver.getId(), driver);
+
+    insertBalancedDrivers(drivers, low, middle - 1);
+    insertBalancedDrivers(drivers, middle + 1, high);
+}
 }

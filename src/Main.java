@@ -17,6 +17,9 @@ if (runBonus) {
 }
 
 int ridesLoaded =system.loadRidesFromCSV("data/rides_40.csv");
+if (runBonus) {
+    system.balanceRideIndex();
+}
 
 System.out.println(ridersLoaded == -1 ? "Could not open the riders file.": "Riders loaded: " + ridersLoaded);
 

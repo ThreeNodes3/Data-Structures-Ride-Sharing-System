@@ -1137,4 +1137,41 @@ private void insertBalancedDrivers(
     insertBalancedDrivers(drivers, low, middle - 1);
     insertBalancedDrivers(drivers, middle + 1, high);
 }
+public void balanceRideIndex() {
+    System.out.println("Before Height: " + ridesById.height());
+
+    LinkedList<IRide> sorted = ridesById.inOrder();
+    IRide[] arr = new IRide[ridesById.size()];
+
+    if (!sorted.empty()) {
+        sorted.findFirst();
+
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] = sorted.retrieve();
+
+            if (!sorted.last()) {
+                sorted.findNext();
+            }
+        }
+    }
+
+    ridesById = new BST<Integer, IRide>();
+
+    insertBalancedRides(arr, 0, arr.length - 1);
+
+    System.out.println("After Height: " + ridesById.height());
+}
+
+private void insertBalancedRides(IRide[] arr, int low, int high) {
+    if (low > high) {
+        return;
+    }
+
+    int mid = low + (high - low) / 2;
+
+    ridesById.insert(arr[mid].getRideId(), arr[mid]);
+
+    insertBalancedRides(arr, low, mid - 1);
+    insertBalancedRides(arr, mid + 1, high);
+}
 }

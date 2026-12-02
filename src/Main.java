@@ -10,7 +10,11 @@ public class Main {
 int ridersLoaded = system.loadRidersFromCSV("data/riders_100.csv");
 
 int driversLoaded =system.loadDriversFromCSV("data/drivers_30.csv");
-system.balanceDriversById();
+boolean runBonus = false;
+
+if (runBonus) {
+    system.balanceDriversById();
+}
 
 int ridesLoaded =system.loadRidesFromCSV("data/rides_40.csv");
 

@@ -1098,6 +1098,46 @@ public boolean removeDriver(int driverId) {
 
     return true;
 }
+
+    // Bonus: balance only the rider-ID index.
+    public void balanceRidersById() {
+
+        LinkedList<IRider> riders = ridersById.inOrder();
+        IRider[] riderArray = new IRider[ridersById.size()];
+
+        if (!riders.empty()) {
+            riders.findFirst();
+
+            for (int i = 0; i < riderArray.length; i++) {
+                riderArray[i] = riders.retrieve();
+
+                if (!riders.last()) {
+                    riders.findNext();
+                }
+            }
+        }
+
+        ridersById = new BST<Integer, IRider>();
+
+        insertBalancedRiders(
+                riderArray, 0, riderArray.length - 1);
+    }
+
+    private void insertBalancedRiders(
+            IRider[] riders, int low, int high) {
+
+        if (low > high) {
+            return;
+        }
+
+        int middle = low + (high - low) / 2;
+        IRider rider = riders[middle];
+
+        ridersById.insert(rider.getId(), rider);
+
+        insertBalancedRiders(riders, low, middle - 1);
+        insertBalancedRiders(riders, middle + 1, high);
+    }
 // Bonus: balance only the driver-ID index.
 public void balanceDriversById() {
 

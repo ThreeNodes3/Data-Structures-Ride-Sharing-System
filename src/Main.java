@@ -7,11 +7,17 @@ public class Main {
 
             RideSharingSystem system = new RideSharingSystem();
 // Load riders first, then drivers, then rides.
-int ridersLoaded = system.loadRidersFromCSV("data/riders_100.csv");
+            boolean runBonus = false;
 
-int driversLoaded =system.loadDriversFromCSV("data/drivers_30.csv");
-boolean runBonus = false;
+            int ridersLoaded =
+                    system.loadRidersFromCSV("data/riders_100.csv");
 
+            if (runBonus) {
+                system.balanceRidersById();
+            }
+
+            int driversLoaded =
+                    system.loadDriversFromCSV("data/drivers_30.csv");
 if (runBonus) {
     system.balanceDriversById();
 }
@@ -41,15 +47,6 @@ int choice;
                 System.out.println("6. Show size, height, and minimum possible height for all 9 indexes");
                 System.out.println("7. Add a rider");
                 System.out.println("8. Search rides by pickup time range");
-                System.out.println("2. Search for riders by home city");
-                System.out.println("3. Search for riders by name");
-                System.out.println("4. List all rides alphabetically by pickup location");
-
-                System.out.println("5. Show a rider's or driver's schedule");
-                System.out.println("6. Search for drivers by vehicle type");
-                System.out.println("7. Add a driver");
-
-                System.out.println("8. Search for rides by pickup time range");
                 System.out.println("9. Find available drivers");
                 System.out.println("10. Add a ride");
                 System.out.println("11. Cancel a ride");
